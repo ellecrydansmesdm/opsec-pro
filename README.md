@@ -42,6 +42,10 @@ L'interface repose sur le système visuel **Observatoire** (rendu WebGL2 à cade
 - **Audit** — Contrôle des permissions @everyone, rôles administrateur ou inutilisés, webhooks orphelins, invitations permanentes, emojis indisponibles et bots présents.
 - **Auto Responder & Macros** — Règles de réponse conditionnelles avec simulateur hors ligne intégré, et scénarios multi-étapes dotés d'un instantané de profil restaurable en cas d'annulation.
 - **Filtrage local & Suivi** — Détection locale de motifs par expressions régulières sécurisées (file de revue manuelle sans signalement automatisé) et suivi passif d'échéances de concours.
+- **Déclencheurs** — Un événement Intelligence ou applicatif (vocal, cadeau, macro, compte, mise à jour) déclenche Journal, webhook, DM, réponse, réaction ou macro, avec conditions ET/OU, cooldown, plafond horaire, mode test et aperçu.
+- **IA de réponse** — Fournisseur au choix (Ollama local, OpenAI, Groq ou endpoint compatible), persona, contexte borné, filtres DM/salons/mentions et texte de repli.
+- **Planificateur** — Messages programmés, auto-bump, rotation de statut, jitter anti-rythme, exécution unique ou répétée et suspension globale.
+- **Nitro Sniper** — Réclamation automatique des cadeaux, surveillance réseau ou sources choisies, scan d'historique, dossier SNIPE, réessais et métriques de latence.
 
 ### Interactions (`Interactions`)
 - **MultiFlood & DM ALL** — Cadence précise au milliseconde, concurrence, débit par compte, reprises sur 429 sans perte de message et suivi de campagne.
@@ -52,9 +56,11 @@ L'interface repose sur le système visuel **Observatoire** (rendu WebGL2 à cade
 - **Usernames, Vanity & Groups** — Classification locale en 50 catégories, filtres combinables et tags, vérification d'identifiants et d'URL personnalisées avec notifications Webhook, attribution TOTP et garde **Sentinel**.
 - **Diagnostics réseau** — Cartographie effective des moteurs de transport (session Chromium, client Node HTTP/HTTPS, passerelle WebSocket, flux vocal UDP/DAVE), sondes DNS et TLS à la demande, routage proxy `HTTP` / `SOCKS5` par compte.
 - **Rate Limits** — Buckets Discord, 429, erreurs 401/403, budget invalid-request et ralentissement automatique par route.
+- **DDoS Panel** — Json Network et Deep Stresser, méthodes live, clés chiffrées DPAPI, L4 complet et paramètres L7 (postdata, headers, GEO, country, cache_bypass, redirect, rotate_fast), retry et relance auto bornée.
 
 ### Journal & Paramètres (`Journal` · `Settings`)
 - **Journal** — Flux d'événements en direct, historique d'activité, consommation CPU/RAM par processus Electron et journal d'erreurs local expurgé des secrets (`JSON` / `CSV` / `TXT`).
+- **Intelligence & Watchlist** — Snipe, ghost ping, mots-clés, archive DM et dossiers utilisateurs avec historique des changements, rôles, vocal et présence.
 - **Paramètres** — Profils de performance GPU/CPU, personnalisation visuelle et sonore, coffre multi-comptes chiffré, registre des commandes locales et sauvegardes de configuration vérifiées par empreinte `SHA-256`.
 
 ## Aperçu
