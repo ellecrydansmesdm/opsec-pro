@@ -4,105 +4,107 @@
 
 # OPSEC Pro
 
-Édition Observatoire · `RELEASE` · Windows 10 / 11 (x64)
+Observatoire Edition · `RELEASE` · Windows 10 / 11 (x64)
 
-Client natif de gestion de présence, d'observabilité réseau et d'administration locale multi-comptes pour Discord.
+Third-party Discord client with account management, presence controls, automation and network diagnostics.
 
-[Télécharger l'installeur](https://github.com/ellecrydansmesdm/opsec-pro/releases/latest) · [Notes de version](https://github.com/ellecrydansmesdm/opsec-pro/releases) · [Support Discord](https://discord.gg/W2YgEStqJ4)
+[Release history](https://github.com/ellecrydansmesdm/opsec-pro/releases) · [Support](https://discord.gg/W2YgEStqJ4)
 
 </div>
+
+> [!WARNING]
+> The current release includes a **DDoS Panel, Webhook Raid, MultiFlood, DM ALL**, and other automated interaction and monitoring features. These capabilities can disrupt services, facilitate spam or harassment, and compromise other users' privacy. Do not use these features. The distributed binary should undergo a separate safety and compliance review before further distribution.
+>
+> Discord prohibits selfbots and unauthorized automation of user accounts. Using this client may result in account suspension or termination. This project is not affiliated with or endorsed by Discord.
 
 ---
 
 <p align="center">
-  <img src="assets/gallery/01-overview.png" width="100%" alt="OPSEC Pro RELEASE — Vue d'ensemble Observatoire"/>
+  <img src="assets/gallery/01-overview.png" width="100%" alt="OPSEC Pro Observatoire overview"/>
 </p>
 
-## Présentation
+## Overview
 
-OPSEC Pro regroupe dans une interface native Windows la gestion de profil et de présence temps réel, le maintien vocal compatible DAVE, des outils d'entretien de compte et un centre de diagnostic réseau complet.
+OPSEC Pro is an Electron-based Windows desktop application. Its Observatoire interface includes adaptive WebGL2 rendering, navigation transitions, reduced-motion support, and English and French language settings.
 
-L'interface repose sur le système visuel **Observatoire** (rendu WebGL2 à cadence adaptative, transitions instantanées sans rechargement de vue, respect de `prefers-reduced-motion`, interface en français et en anglais). Toutes les données sensibles stockées par l'application sont chiffrées localement via l'API système **Windows DPAPI** (`Electron safeStorage`).
+The following inventory describes the capabilities documented for the current release. It is not an independent verification of the executable or an endorsement of its higher-risk features.
 
-## Fonctionnalités distribuées
+## Feature inventory
 
-### Vue d'ensemble (`Overview`)
-- État du compte actif, suivi des paliers Nitro et Boost, compteurs de serveurs et de relations.
-- Bascule rapide entre comptes enregistrés, mode privé (masquage visuel des données sensibles), protection silencieuse et centre de notifications en direct.
+### Overview
+- Active account information, Nitro and Boost milestones, and server and relationship counters.
+- Saved-account switching, visual privacy controls and a notification center.
 
-### Présence & Audio (`Presence`)
-- **Identity** — Statut personnalisé, biographie, Rich Presence (`RPC`), tag de serveur et rotation programmée avec variables dynamiques.
-- **Spotify** — Synchronisation des paroles en temps réel via `LRCLIB` et la session média locale Windows (`GSMTC`), avec éditeur de séquences personnalisées.
-- **Badges** — Consultation détaillée des badges Discord et prévisualisation locale des paliers d'ancienneté.
-- **Voice** — Connexion vocale persistante avec reconnexion plafonnée, lecteur audio Opus local et prise en charge du protocole de chiffrement vocal de bout en bout **DAVE** (`@snazzah/davey`).
+### Presence and audio
+- **Identity:** profile, status and Rich Presence settings, including scheduled rotations.
+- **Spotify:** synchronized lyrics using LRCLIB and Windows GSMTC, with a sequence editor.
+- **Badges:** badge information and local milestone previews.
+- **Voice:** voice connection management, local Opus playback and documented DAVE protocol support.
 
-### Gestion & Automatisation (`Management` · `Automation`)
-- **Purge & Cleanup** — Suppression sélective de vos propres messages par salon ou serveur avec aperçu préalable, et nettoyage contrôlé des serveurs ou conversations privées.
-- **Cloner & Snapshots** — Clonage de serveur, snapshots complets (salons, rôles, emojis), export, restauration sélective et application vers un serveur cible.
-- **Audit** — Contrôle des permissions @everyone, rôles administrateur ou inutilisés, webhooks orphelins, invitations permanentes, emojis indisponibles et bots présents.
-- **Auto Responder & Macros** — Règles de réponse conditionnelles avec simulateur hors ligne intégré, et scénarios multi-étapes dotés d'un instantané de profil restaurable en cas d'annulation.
-- **Filtrage local & Suivi** — Détection locale de motifs par expressions régulières sécurisées (file de revue manuelle sans signalement automatisé) et suivi passif d'échéances de concours.
-- **Déclencheurs** — Un événement Intelligence ou applicatif (vocal, cadeau, macro, compte, mise à jour) déclenche Journal, webhook, DM, réponse, réaction ou macro, avec conditions ET/OU, cooldown, plafond horaire, mode test et aperçu.
-- **IA de réponse** — Fournisseur au choix (Ollama local, OpenAI, Groq ou endpoint compatible), persona, contexte borné, filtres DM/salons/mentions et texte de repli.
-- **Planificateur** — Messages programmés, auto-bump, rotation de statut, jitter anti-rythme, exécution unique ou répétée et suspension globale.
-- **Nitro Sniper** — Réclamation automatique des cadeaux, surveillance réseau ou sources choisies, scan d'historique, dossier SNIPE, réessais et métriques de latence.
+### Management and automation
+- **Purge & Cleanup:** selective deletion of personal messages, server and conversation cleanup.
+- **Cloner & Snapshots:** server configuration snapshots, exports and selective restoration. Only authorized server administration is appropriate.
+- **Audit:** permission, role, webhook, invitation, emoji and bot inspection.
+- **Auto Responder & Macros:** conditional replies, local simulation and multi-step workflows.
+- **Local filtering and monitoring:** pattern detection, manual review queues and giveaway tracking.
+- **Triggers:** event-based automation and notifications.
+- **AI replies:** configurable local or external language model providers.
+- **Scheduler:** scheduled messages, automated bumps and status rotation.
+- **Nitro Sniper:** automated gift redemption, which carries a platform enforcement risk.
 
-### Interactions (`Interactions`)
-- **MultiFlood & DM ALL** — Cadence précise au milliseconde, concurrence, débit par compte, reprises sur 429 sans perte de message et suivi de campagne.
-- **Webhook Raid** — Destruction et reconstruction de serveur, flood hybride webhooks + session, Vault de webhooks, salons ancre, pré-warm, séquences, multi-serveurs, planification, snapshot automatique et annulation du dernier raid.
-- **Last Word, Auto Report, Auto React & Multi Vote** — Duels de répliques, signalements, réactions et votes automatisés.
+### Interactions — high-risk capabilities
+- **MultiFlood & DM ALL:** automated bulk messaging and flooding.
+- **Webhook Raid:** potentially destructive server operations and webhook flooding.
+- **Last Word, Auto Report, Auto React & Multi Vote:** automated replies, reports, reactions and voting.
 
-### Outils & Réseau (`Tools` · `Network`)
-- **Usernames, Vanity & Groups** — Classification locale en 50 catégories, filtres combinables et tags, vérification d'identifiants et d'URL personnalisées avec notifications Webhook, attribution TOTP et garde **Sentinel**.
-- **Diagnostics réseau** — Cartographie effective des moteurs de transport (session Chromium, client Node HTTP/HTTPS, passerelle WebSocket, flux vocal UDP/DAVE), sondes DNS et TLS à la demande, routage proxy `HTTP` / `SOCKS5` par compte.
-- **Rate Limits** — Buckets Discord, 429, erreurs 401/403, budget invalid-request et ralentissement automatique par route.
-- **DDoS Panel** — Json Network et Deep Stresser, méthodes live, clés chiffrées DPAPI, L4 complet et paramètres L7 (postdata, headers, GEO, country, cache_bypass, redirect, rotate_fast), retry et relance auto bornée.
+These capabilities may facilitate harassment, spam, coordinated abuse or manipulation. Their inclusion is not a recommendation to use them.
 
-### Journal & Paramètres (`Journal` · `Settings`)
-- **Journal** — Flux d'événements en direct, historique d'activité, consommation CPU/RAM par processus Electron et journal d'erreurs local expurgé des secrets (`JSON` / `CSV` / `TXT`).
-- **Intelligence & Watchlist** — Snipe, ghost ping, mots-clés, archive DM et dossiers utilisateurs avec historique des changements, rôles, vocal et présence.
-- **Paramètres** — Profils de performance GPU/CPU, personnalisation visuelle et sonore, coffre multi-comptes chiffré, registre des commandes locales et sauvegardes de configuration vérifiées par empreinte `SHA-256`.
+### Tools and network
+- **Usernames, Vanity & Groups:** username classification, availability monitoring, group controls and Sentinel.
+- **Network diagnostics:** transport information, DNS/TLS checks and proxy configuration.
+- **Rate Limits:** request and error monitoring.
+- **DDoS Panel:** integration with third-party traffic-generation/stresser services, including network- and application-layer capabilities. This module presents a serious abuse risk and should not be used or distributed without remediation.
 
-## Aperçu
+### Journal and settings
+- **Journal:** event history, process resource measurements and local diagnostic exports.
+- **Intelligence & Watchlist:** deleted and edited message retention, DM archives and monitoring of user activity, relationships, roles and presence. These capabilities raise privacy and consent concerns.
+- **Settings:** visual and audio preferences, performance profiles, account storage, command registry and configuration backups.
+
+## Interface
 
 <p align="center">
-  <img src="assets/gallery/04-presence.png" width="49%" alt="Présence et rotation de profil"/>
-  <img src="assets/gallery/06-network.png" width="49%" alt="Observabilité réseau et transports"/>
+  <img src="assets/gallery/04-presence.png" width="49%" alt="Presence settings"/>
+  <img src="assets/gallery/06-network.png" width="49%" alt="Network diagnostics"/>
 </p>
 <p align="center">
-  <img src="assets/gallery/07-journal.png" width="49%" alt="Journal temps réel et télémétrie"/>
-  <img src="assets/gallery/08-settings-appearance.png" width="49%" alt="Studio Observatoire WebGL2"/>
+  <img src="assets/gallery/07-journal.png" width="49%" alt="Journal and telemetry"/>
+  <img src="assets/gallery/08-settings-appearance.png" width="49%" alt="Observatoire appearance settings"/>
 </p>
 
-## Installation
+## System requirements and installer integrity
 
-Prérequis : **Windows 10 ou Windows 11 (64 bits)**.
+The documented platform is Windows 10 or Windows 11 (64-bit).
 
-1. Téléchargez **`OPSEC-Pro-RELEASE-Setup.exe`** et **`OPSEC-Pro-RELEASE-Setup.exe.sha256`** depuis la page [Releases](https://github.com/ellecrydansmesdm/opsec-pro/releases/latest).
-2. Vérifiez l'empreinte `SHA-256` du fichier dans PowerShell avant exécution :
-   ```powershell
-   Get-FileHash .\OPSEC-Pro-RELEASE-Setup.exe -Algorithm SHA256
-   ```
-   Comparez la valeur obtenue avec le contenu du fichier `.sha256` associé à la release.
-3. Lancez `OPSEC-Pro-RELEASE-Setup.exe` pour installer l'application dans votre session utilisateur.
+The release contains `OPSEC-Pro-RELEASE-Setup.exe` and an associated SHA-256 checksum. A checksum can confirm that a file matches the published digest; it does not establish that the software is safe, compliant or independently audited.
 
-## Activation par licence
+## License activation
 
-L'accès à l'application est protégé par une clé de licence individuelle au format `OPSEC-…` :
+The documented licensing system uses an individual `OPSEC-…` key.
 
-- **Premier lancement** : une connexion Internet est requise pour valider la clé en `HTTPS` (`TLS 1.3`) et l'associer à l'identifiant matériel du poste (`HWID`).
-- **Poste unique** : chaque licence active est liée à une seule machine à la fois. En cas de changement de matériel ou de réinstallation système, une réinitialisation `HWID` peut être demandée auprès du support.
-- **Mode hors ligne** : une fois la licence validée sur le poste, l'application autorise un fonctionnement hors connexion pendant une période maximale de **7 jours** avant d'exiger une nouvelle vérification serveur.
+- Initial activation requires an Internet connection and associates the license with a machine identifier (HWID).
+- Each active license is associated with one machine at a time; HWID reset requests are handled by support.
+- The documented offline grace period is up to seven days following successful validation.
 
-## Sécurité locale & Intégrité
+## Local security and integrity
 
-- **Chiffrement au repos** : jetons de session, identifiants de proxys, webhooks et clés d'API tierces sont chiffrés localement par **Windows DPAPI** et ne sont jamais transmis aux serveurs de licence.
-- **Cloisonnement d'exécution** : `contextIsolation`, `sandbox` Chromium, politique `Content-Security-Policy` stricte, vérification de l'émetteur sur chaque canal IPC et contrôle de licence côté processus principal.
-- **Intégrité binaire** : Electron Fuses verrouillés (`EnableEmbeddedAsarIntegrityValidation`, `OnlyLoadAppFromAsar`, `EnableCookieEncryption`, désactivation de `RunAsNode` et des arguments d'inspection).
+The project documentation describes Windows DPAPI / Electron safeStorage for local credentials, Electron context isolation and sandboxing, IPC sender validation, main-process license checks and ASAR integrity controls. These measures do not make an application inherently safe or eliminate the risks associated with the features above.
 
-## Conditions d'utilisation & Support
+## Acceptable use and support
 
-L'utilisation d'un client tiers connecté à un compte utilisateur contrevient aux Conditions d'Utilisation de Discord et peut entraîner des mesures de restriction sur les comptes concernés. L'utilisateur demeure seul responsable de l'usage qu'il fait du logiciel et du respect des règles des plateformes tierces.
+Do not use the application to disrupt systems, send unsolicited bulk messages, evade platform restrictions, manipulate engagement or monitor people without appropriate authorization. A license does not grant authorization to access third-party systems or exempt users from platform rules.
 
-- **Support, licences et réinitialisation HWID** : [https://discord.gg/W2YgEStqJ4](https://discord.gg/W2YgEStqJ4)
-- **Téléchargements officiels** : [https://github.com/ellecrydansmesdm/opsec-pro/releases](https://github.com/ellecrydansmesdm/opsec-pro/releases)
+- [Discord Terms of Service](https://discord.com/terms)
+- [GitHub Acceptable Use Policies](https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies)
+- [Support and licensing inquiries](https://discord.gg/W2YgEStqJ4)
+
+No claim of platform compliance or independent binary safety verification is made for this release.
